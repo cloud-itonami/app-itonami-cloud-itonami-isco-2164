@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TrafficAnalysis } from './TrafficAnalysis.js';
-import type { PlanningOperation } from './PlanningOperation.js';
+import type { Isco2164SchemeEntry } from './Isco2164SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ZoningScenario {
+export namespace Isco2164Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'districtName'
-    | 'draftTimestamp'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'landUseRatio'
-    | 'operationId'
-    | 'scenarioId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly analyses: TrafficAnalysis.ObjectSet;
-    readonly operation: $SingleLinkAccessor<PlanningOperation>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2164SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DistrictName'
-     */
-    readonly districtName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DraftTimestamp'
-     */
-    readonly draftTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace ZoningScenario {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LandUseRatio'
+     *   display name: 'ReceiptId'
      */
-    readonly landUseRatio: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioId'
+     *   display name: 'RootCid'
      */
-    readonly scenarioId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace ZoningScenario {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ZoningScenario, ZoningScenario.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2164Receipt, Isco2164Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZoningScenario.Props = keyof ZoningScenario.Props,
-  > = $Osdk.Instance<ZoningScenario, OPTIONS, K>;
+    K extends keyof Isco2164Receipt.Props = keyof Isco2164Receipt.Props,
+  > = $Osdk.Instance<Isco2164Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZoningScenario.Props = keyof ZoningScenario.Props,
+    K extends keyof Isco2164Receipt.Props = keyof Isco2164Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ZoningScenario extends $ObjectTypeDefinition {
+export interface Isco2164Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ZoningScenario';
-  primaryKeyApiName: 'scenarioId';
+  apiName: 'Isco2164Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ZoningScenario.ObjectSet;
-    props: ZoningScenario.Props;
-    linksType: ZoningScenario.Links;
-    strictProps: ZoningScenario.StrictProps;
-    requiredProps: 'scenarioId';
-    apiName: 'ZoningScenario';
-    description: 'A robot-prepared zoning scenario draft for a town or district area, subject to governor approval before adoption.';
-    displayName: 'Zoning Scenario';
+    objectSet: Isco2164Receipt.ObjectSet;
+    props: Isco2164Receipt.Props;
+    linksType: Isco2164Receipt.Links;
+    strictProps: Isco2164Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2164Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2164.';
+    displayName: 'ISCO-2164 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,37 +160,30 @@ export interface ZoningScenario extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      analyses: $ObjectMetadata.Link<TrafficAnalysis, true>;
-      operation: $ObjectMetadata.Link<PlanningOperation, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2164SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scenarioId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DistrictName'
-       */
-      districtName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DraftTimestamp'
-       */
-      draftTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface ZoningScenario extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LandUseRatio'
+       *   display name: 'ReceiptId'
        */
-      landUseRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioId'
+       *   display name: 'RootCid'
        */
-      scenarioId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface ZoningScenario extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ZoningScenario';
+    rid: 'ri.Isco2164Receipt';
     status: 'ACTIVE';
-    titleProperty: 'scenarioId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ZoningScenario = {
+export const Isco2164Receipt = {
   type: 'object',
-  apiName: 'ZoningScenario',
+  apiName: 'Isco2164Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scenarioId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ZoningScenario',
+    rid: 'ri.Isco2164Receipt',
   },
-} satisfies ZoningScenario & { internalDoNotUseMetadata: { rid: string } } as ZoningScenario;
+} satisfies Isco2164Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2164Receipt;

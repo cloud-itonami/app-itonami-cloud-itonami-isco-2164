@@ -8,23 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace schedulePublicConsultation {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    analysisId: {
-      displayName: 'AnalysisId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    consultationDate: {
-      displayName: 'ConsultationDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    consultationId: {
-      displayName: 'ConsultationId';
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,23 +47,41 @@ export namespace schedulePublicConsultation {
       nullable: false;
       type: 'string';
     };
-    expectedAttendance: {
-      displayName: 'ExpectedAttendance';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    materialsPrepared: {
-      displayName: 'MaterialsPrepared';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,23 +95,17 @@ export namespace schedulePublicConsultation {
       nullable: false;
       type: 'string';
     };
-    venueName: {
-      displayName: 'VenueName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * The robot schedules a public consultation event with venue and materials preparation.
+   * Confirm ISCO-2164 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly analysisId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly consultationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly consultationId: ActionParam.PrimitiveType<'string'>;
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,84 +113,90 @@ export namespace schedulePublicConsultation {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expectedAttendance: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly materialsPrepared?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly venueName: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * The robot schedules a public consultation event with venue and materials preparation.
+     * Confirm ISCO-2164 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: schedulePublicConsultation.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<schedulePublicConsultation.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * The robot schedules a public consultation event with venue and materials preparation.
+ * Confirm ISCO-2164 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [analysisId]
- * @param {ActionParam.PrimitiveType<"timestamp">} consultationDate
- * @param {ActionParam.PrimitiveType<"string">} consultationId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} expectedAttendance
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [materialsPrepared]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} venueName
  */
-export interface schedulePublicConsultation extends ActionDefinition<schedulePublicConsultation.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'schedulePublicConsultation';
-    description: 'The robot schedules a public consultation event with venue and materials preparation.';
-    displayName: 'Schedule Public Consultation';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-2164 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      PublicConsultation: {
+      Isco2164SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: schedulePublicConsultation.ParamsDefinition;
-    rid: 'ri.action.schedule-public-consultation';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'schedule-public-consultation';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: schedulePublicConsultation.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'schedulePublicConsultation';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'schedule-public-consultation';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const schedulePublicConsultation: schedulePublicConsultation = {
-  apiName: 'schedulePublicConsultation',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'schedule-public-consultation',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

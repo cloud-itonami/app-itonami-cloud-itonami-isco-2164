@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ZoningScenario } from './ZoningScenario.js';
-import type { PublicConsultation } from './PublicConsultation.js';
+import type { Isco2164ConceptNode } from './Isco2164ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,51 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TrafficAnalysis {
+export namespace Isco2164CrosswalkEdge {
   export type PropertyKeys =
-    | 'analysisId'
-    | 'analysisTimestamp'
-    | 'congestionIndex'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'peakHourVolume'
-    | 'safetyScore'
-    | 'scenarioId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly consultations: PublicConsultation.ObjectSet;
-    readonly scenario: $SingleLinkAccessor<ZoningScenario>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2164ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly analysisId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisTimestamp'
+     *   display name: 'ConceptNodeId'
      */
-    readonly analysisTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CongestionIndex'
-     */
-    readonly congestionIndex: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace TrafficAnalysis {
     /**
      *   property status: active
      *
-     *   display name: 'PeakHourVolume'
+     *   display name: 'MappingRelation'
      */
-    readonly peakHourVolume: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly safetyScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scenarioId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace TrafficAnalysis {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TrafficAnalysis, TrafficAnalysis.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2164CrosswalkEdge, Isco2164CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TrafficAnalysis.Props = keyof TrafficAnalysis.Props,
-  > = $Osdk.Instance<TrafficAnalysis, OPTIONS, K>;
+    K extends keyof Isco2164CrosswalkEdge.Props = keyof Isco2164CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2164CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TrafficAnalysis.Props = keyof TrafficAnalysis.Props,
+    K extends keyof Isco2164CrosswalkEdge.Props = keyof Isco2164CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TrafficAnalysis extends $ObjectTypeDefinition {
+export interface Isco2164CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TrafficAnalysis';
-  primaryKeyApiName: 'analysisId';
+  apiName: 'Isco2164CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TrafficAnalysis.ObjectSet;
-    props: TrafficAnalysis.Props;
-    linksType: TrafficAnalysis.Links;
-    strictProps: TrafficAnalysis.StrictProps;
-    requiredProps: 'analysisId';
-    apiName: 'TrafficAnalysis';
-    description: 'A robot-generated traffic flow analysis including congestion metrics, safety assessments, and capacity projections.';
-    displayName: 'Traffic Analysis';
+    objectSet: Isco2164CrosswalkEdge.ObjectSet;
+    props: Isco2164CrosswalkEdge.Props;
+    linksType: Isco2164CrosswalkEdge.Links;
+    strictProps: Isco2164CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2164CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2164 concepts to external registries.';
+    displayName: 'ISCO-2164 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,43 +160,42 @@ export interface TrafficAnalysis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consultations: $ObjectMetadata.Link<PublicConsultation, true>;
-      scenario: $ObjectMetadata.Link<ZoningScenario, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2164ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'analysisId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisId'
+       *   display name: 'CanonicalTargetId'
        */
-      analysisId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisTimestamp'
+       *   display name: 'ConceptNodeId'
        */
-      analysisTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CongestionIndex'
-       */
-      congestionIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface TrafficAnalysis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PeakHourVolume'
+       *   display name: 'MappingRelation'
        */
-      peakHourVolume: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyScore'
+       *   display name: 'OntologyVerificationState'
        */
-      safetyScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioId'
+       *   display name: 'RepositoryAnchorId'
        */
-      scenarioId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface TrafficAnalysis extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TrafficAnalysis';
+    rid: 'ri.Isco2164CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'analysisId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TrafficAnalysis = {
+export const Isco2164CrosswalkEdge = {
   type: 'object',
-  apiName: 'TrafficAnalysis',
+  apiName: 'Isco2164CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'analysisId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TrafficAnalysis',
+    rid: 'ri.Isco2164CrosswalkEdge',
   },
-} satisfies TrafficAnalysis & { internalDoNotUseMetadata: { rid: string } } as TrafficAnalysis;
+} satisfies Isco2164CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2164CrosswalkEdge;
